@@ -1,0 +1,233 @@
+================================================================================
+2026-2027 BTÜ BİLGİSAYAR MÜHENDİSLİĞİ PYTHON PROGRAMLAMA DÖNEM PROJESİ
+VERİ KATMANI VE GRAF MODELLEME MODÜLÜ — RAPOR NOTLARI
+================================================================================
+
+Bu dosya, dönem projesi raporunun "Veri Katmanı (JSON/CSV Okuma & Doğrulama)",
+"OOP Tasarımı" ve "Graf Yapılarının Oluşturulması" bölümlerini yazarken referans alınması amacıyla hazırlanmıştır.
+
+
+--------------------------------------------------------------------------------
+1. KAPSAM VE GENEL ÖZET
+--------------------------------------------------------------------------------
+- Bu modül, web scraping aşamasından çıkan temizlenmiş veri setlerini
+  (data/processed/academics.json ve data/processed/academics.csv) okuyup
+  doğrulamak, sıfırdan OOP tabanlı yönsüz graf veri yapısını kurmak ve proje
+  yönergesinde istenen 4 farklı akademik ağı üretmek amacıyla geliştirilmiştir.
+- Girdi veri setinde 38 üniversiteden 670 akademisyen ve 453 benzersiz çalışma
+  alanı yer almaktadır.
+- Hem JSON hem CSV kaynaklarından yüklenen verilerin birebir aynı kayıtları ve
+  aynı boyutlarda 4 grafı ürettiği doğrulanmıştır.
+
+
+--------------------------------------------------------------------------------
+2. KULLANILAN KÜTÜPHANELER VE TEKNOLOJİLER
+--------------------------------------------------------------------------------
+- Python standart kütüphaneleri:
+  * json & csv: JSON ve UTF-8 BOM (utf-8-sig) destekli CSV dosyalarını okumak
+    için kullanıldı.
+  * dataclasses: ValidationIssue, LoadReport, Node ve AcademicNetworks gibi
+    veri taşıyıcı sınıfları temiz ve okunabilir biçimde modellemek için
+    kullanıldı.
+  * itertools (combinations) & collections (defaultdict): Alan çiftlerinin
+    ve akademisyen ortak alan sayılarının tekrarsız biçimde hesaplanmasında
+    kullanıldı.
+  * pathlib & typing: Güvenli dosya yolu yönetimi ve tip güvenliği (type hints)
+    sağlandı.
+- Eklenen proje bağımlılıkları (install_requirements.py & requirements.txt):
+  * networkx (>=3.2): Graf sınıfındaki to_networkx() köprüsü ile sonraki
+    görselleştirme (Bölüm 4.5) ve bonus topluluk tespiti (Bölüm 5) adımlarına
+    hazırlık için eklendi ve test edildi.
+  * matplotlib (>=3.8): Görselleştirme aşaması için ortak kurulum dosyasına
+    eklendi.
+
+
+--------------------------------------------------------------------------------
+3. VERİ KATMANI VE DOĞRULAMA MANTIĞI (BÖLÜM 4.1)
+--------------------------------------------------------------------------------
+Yönergenin 4.1 maddesi gereği "JSON veya CSV dosyasını okuma, hatalı ya da eksik
+satırları raporlama" sorumluluğu graph/data_loader.py içinde çözüldü:
+
+1. Tek Giriş Noktası (AcademicDataLoader.load):
+   - Dosya uzantısına göre otomatik olarak load_json() veya load_csv() çağrılır.
+   - Desteklenmeyen uzantı, bulunamayan dosya, bozuk JSON sözdizimi veya eksik
+     CSV başlık sütunu gibi dosya seviyesindeki hatalarda bile program çökmez;
+     boş liste ve açıklayıcı LoadReport döndürür.
+
+2. Ortak Kayıt Doğrulama Hattı (_validate_and_build):
+   - JSON ve CSV aynı doğrulama kurallarından geçirilir:
+     * Zorunlu alan kontrolü: id, name, university alanlarından biri boşsa
+       kayıt [HATA] olarak raporlanır ve atlanır.
+     * Tekrar eden ID kontrolü: Aynı id ikinci kez gelirse [HATA] olarak
+       raporlanır ve ikinci kayıt atlanır.
+     * Çalışma alanı kontrolü: research_areas boşsa veya beklenen formatta
+       değilse graf bağlantısı kurulamayacağı için [HATA] ile atlanır.
+       CSV'de noktalı virgül (';') ile ayrılan alanlar parçalanır ve aynı
+       akademisyendeki tekrar eden alan isimleri sıra korunarak tekilleştirilir.
+     * Opsiyonel alan uyarısı: title veya department boşsa kayıt korunur,
+       ancak [UYARI] olarak rapora işlenir.
+   - Geçerli kayıtlar, scraper/models.py içinde tanımlı Academic sınıfı yeniden
+     kullanılarak oluşturulur (ekip içi veri modeli bütünlüğü korunur).
+
+
+--------------------------------------------------------------------------------
+4. NESNE YÖNELİMLİ (OOP) KOD MİMARİSİ
+--------------------------------------------------------------------------------
+Tüm bileşenler graph/ paketi altında modüler sınıflar halinde tasarlanmıştır:
+
+- ValidationIssue & LoadReport (graph/data_loader.py):
+  Satır numarası, kayıt ID'si, ilgili alan adı ve hata/uyarı mesajını tutar;
+  format_report() ile okunabilir özet rapor üretir.
+- AcademicDataLoader (graph/data_loader.py):
+  JSON/CSV okuma, temizleme ve satır doğrulama sınıfı.
+- Node (graph/base_graph.py):
+  Graf düğümlerini temsil eder (node_id, node_type, label, metadata).
+- Graph (graph/base_graph.py):
+  Komşuluk sözlüğü (_adj: dict[str, dict[str, float]]) tabanlı sıfırdan
+  yönsüz graf sınıfı. Temel metotlar: add_node, add_edge, increment_edge,
+  has_node, has_edge, get_node, get_weight, neighbors, neighbor_weights,
+  degree, weighted_degree, nodes, edges, node_count, edge_count,
+  find_nodes_by_label, to_networkx.
+- AcademicNetworks (graph/network_builder.py):
+  Üretilen 4 grafı (academic_area, academic_similarity, area_cooccurrence,
+  university_area) bir arada tutan ve summary() ile özetleyen dataclass.
+- AcademicNetworkBuilder (graph/network_builder.py):
+  Academic listesini alıp 4 farklı yönsüz grafı inşa eden kurucu sınıf.
+
+
+--------------------------------------------------------------------------------
+5. MİMARİ KARARLAR VE NEDENLERİ
+--------------------------------------------------------------------------------
+1. Neden Hazır NetworkX Yerine Kendi Graph Sınıfımız Yazıldı?
+   - Yönergenin 1. bölüm 3. maddesi açıkça "Kendi graf yapınızı kurmak"
+     istemektedir.
+   - Bu nedenle çekirdek veri yapısı Python sözlükleriyle (adjacency dict)
+     sıfırdan OOP olarak kodlandı.
+   - Öte yandan Bölüm 4.5 (Görselleştirme) ve Bölüm 5 (Topluluk Tespiti)
+     NetworkX gerektirdiği için Graph sınıfına to_networkx() dönüştürücü
+     metodu eklenerek iki dünya arasında kayıpsız bir köprü kuruldu.
+
+2. Neden Önekli Düğüm ID'leri (academic:, area:, university:) Kullanıldı?
+   - Akademisyen-Alan ve Üniversite-Alan grafları iki parçalı (bipartite)
+     yapıdadır. Ayrıca farklı üniversitelerde aynı isimde akademisyenlerin
+     bulunma ihtimali vardır.
+   - Her düğüme benzersiz ve tip belirten bir node_id (ör. "academic:akdeniz_001",
+     "area:Artificial Intelligence", "university:Akdeniz Üniversitesi")
+     verilerek düğüm çakışmaları tamamen önlendi.
+   - Kullanıcıya gösterilecek okunabilir adlar ise Node.label alanında, unvan
+     ve birim gibi ek bilgiler Node.metadata sözlüğünde saklandı.
+
+3. Türkçe Büyük/Küçük Harf Duyarlı Etiket Arama (_fold_turkish):
+   - Türkiye'deki isim ve üniversite aramalarında "İ" -> "i" ve "I" -> "ı"
+     dönüşümleri standart .lower() ile sorun çıkarabilmektedir.
+   - find_nodes_by_label() içinde _fold_turkish() kullanılarak Türkçe metinlerde
+     tutarlı arama sağlandı.
+
+
+--------------------------------------------------------------------------------
+6. DÖRT GRAF YAPISININ OLUŞTURULMASI VE DOĞRULANAN SONUÇLAR
+--------------------------------------------------------------------------------
+Yönerge gereği tüm graflar yönsüzdür: bir kenar eklendiğinde veya ağırlığı
+artırıldığında komşuluk sözlüğünde iki yön (u -> v ve v -> u) simetrik olarak
+güncellenir ve kendi kendine kenar (self-loop) engellenir.
+
+1) Akademisyen–Alan Grafı (academic_area — Ağırlıksız)
+   - Düğümler: 670 akademisyen + 453 alan = 1123 düğüm
+   - Kenarlar: 3551 kenar (her akademisyen çalıştığı tekil alanlara bağlanır)
+   - Cevapladığı soru: Kim hangi alanda çalışıyor?
+
+2) Akademisyen Benzerlik Grafı (academic_similarity — Jaccard Ağırlıklı)
+   - Düğümler: 670 akademisyen
+   - Kenarlar: 130500 kenar
+   - Kurulum mantığı: Yönergedeki yönteme uygun olarak tüm ikili çiftleri
+     karşılaştırmak yerine academic_area grafındaki her alan düğümünün
+     komşuları üzerinden ortak alan sayısı artırıldı ve yalnızca en az 1 ortak
+     alanı olan çiftlere Jaccard = ortak / (|A| + |B| - ortak) ağırlığıyla
+     kenar eklendi. Ortak alanı olmayan akademisyenler varsa bile bağlı bileşen
+     analizinin doğru çalışması için düğüm olarak graf içinde korundu.
+   - Doğrulanan örnek: akdeniz_001 ile akdeniz_003 arasındaki ağırlık = 0.3000.
+   - Cevapladığı soru: Kim kime benziyor, kim kiminle çalışabilir?
+
+3) Alan Grafı (area_cooccurrence — Birlikte Görülme Ağırlıklı)
+   - Düğümler: 453 alan
+   - Kenarlar: 5955 kenar
+   - Kurulum mantığı: Her akademisyenin tekil alan listesinin ikili
+     kombinasyonları için iki alan arasındaki kenar ağırlığı +1 artırıldı.
+   - Doğrulanan örnek: Artificial Intelligence - Machine Learning = 81.
+   - Cevapladığı soru: Hangi alanlar birbiriyle ilişkili?
+
+4) Üniversite–Alan Grafı (university_area — Akademisyen Sayısı Ağırlıklı)
+   - Düğümler: 38 üniversite + 453 alan = 491 düğüm
+   - Kenarlar: 1540 kenar
+   - Kurulum mantığı: Her akademisyenin üniversitesi ile çalıştığı her tekil
+     alan arasındaki kenar ağırlığı +1 artırıldı.
+   - Doğrulanan örnek: Akdeniz Üniversitesi - Artificial Intelligence = 15.
+   - Cevapladığı soru: Hangi üniversite hangi alanda güçlü?
+
+
+--------------------------------------------------------------------------------
+7. KARŞILAŞILAN RİSKLER VE ALINAN ÖNLEMLER
+--------------------------------------------------------------------------------
+1. JSON ve CSV Arasında Veri Kaybı/Fark Riski:
+   - CSV'de research_areas alanı "; " ile birleştirilmiş düz metin, JSON'da
+     ise liste formatındadır.
+   - Çözüm: AcademicDataLoader iki formatı aynı doğrulama hattında birleştirdi.
+     Yapılan karşılaştırmada hem JSON hem CSV üzerinden 670/670 kaydın ve 4
+     grafın düğüm/kenar sayılarının 0 farkla eşit olduğu doğrulandı.
+
+2. Eksik veya Bozuk Satırlarda Programın Çökmesi:
+   - Çözüm: _validate_and_build içinde her satır tipi ve zorunlu alan tek tek
+     denetlenerek hatalı satırlar atlandı ve LoadReport'a işlendi. Geçici
+     hatalı CSV/JSON verileriyle yapılan testte boş alan, eksik ID, boş unvan
+     ve tekrar ID durumlarının çökmeden raporlandığı doğrulandı.
+
+3. Aynı İsimde veya Farklı Türde Düğüm Çakışması:
+   - Çözüm: academic:, area:, university: önekleri ve Node.node_type ayrımı
+     uygulandı.
+
+
+--------------------------------------------------------------------------------
+8. SONRAKİ EKİP ARKADAŞI (SORGU, ALGORİTMA, ARAYÜZ) İÇİN REHBER
+--------------------------------------------------------------------------------
+Sorgu, algoritma, performans testi, görselleştirme ve arayüz modülleri doğrudan
+graph/ paketini aşağıdaki şekilde kullanabilir:
+
+    from graph import (
+        AcademicDataLoader,
+        AcademicNetworkBuilder,
+        academic_node_id,
+        area_node_id,
+        university_node_id,
+    )
+
+    academics, report = AcademicDataLoader().load("data/processed/academics.json")
+    print(report.format_report())
+
+    networks = AcademicNetworkBuilder().build_all(academics)
+    print(networks.summary())
+
+    # Örnek erişimler:
+    # networks.academic_area.neighbors(academic_node_id("akdeniz_001"))
+    # networks.academic_similarity.neighbor_weights(academic_node_id("akdeniz_001"))
+    # networks.university_area.neighbor_weights(university_node_id("Akdeniz Üniversitesi"))
+    # nx_graph = networks.academic_area.to_networkx()
+
+
+--------------------------------------------------------------------------------
+9. RAPOR İÇİN YAPAY ZEKÂ KULLANIM BEYANI TASLAĞI (ZORUNLU KURAL)
+--------------------------------------------------------------------------------
+Not: Proje yönergesinin 8. maddesi gereği yapay zekâ araçlarından hangi kısımda
+ve nasıl yararlanıldığı raporda mutlaka belirtilmelidir. Aşağıdaki paragrafı
+raporunuza uygun biçimde ekleyebilirsiniz:
+
+"Bu projenin veri katmanı ve graf modelleme modülünün geliştirilmesinde yapay
+zekâ destekli kodlama asistanından (Antigravity / Gemini) yararlanılmıştır.
+Yapay zekâ desteği; graph/ paketinin OOP mimarisinin (AcademicDataLoader,
+LoadReport, ValidationIssue, Node, Graph, AcademicNetworkBuilder,
+AcademicNetworks) tasarlanması, JSON/CSV eksik ve hatalı satır doğrulama
+kurallarının oluşturulması, yönsüz graf sınıfının ve 4 farklı graf yapısının
+proje yönergesine uygun biçimde kodlanması ile doğrulama testlerinin
+hazırlanması aşamalarında kullanılmıştır. Üretilen tüm kodlar, düğüm/kenar
+sayıları ve test çıktıları ekip üyesi tarafından çalıştırılarak incelenmiş ve
+doğrulanmıştır."
+================================================================================

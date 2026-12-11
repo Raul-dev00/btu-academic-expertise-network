@@ -1,5 +1,12 @@
+# Bu dosya install_requirements.py tarafından otomatik güncellenir.
+
+# --- Web Scraping & Veri Toplama ---
 requests>=2.31.0
 beautifulsoup4>=4.12.0
 selenium>=4.20.0
 playwright>=1.45.0
 pandas>=2.0.0
+
+# --- Graf, Algoritma ve Görselleştirme ---
+networkx>=3.2
+matplotlib>=3.8

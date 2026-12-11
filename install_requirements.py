@@ -30,9 +30,8 @@ PACKAGES: dict[str, list[str]] = {
         "pandas>=2.0.0",
     ],
     "Graf, Algoritma ve Görselleştirme": [
-        # Graf ve görselleştirme ekibi gerekli kütüphaneleri aşağıya ekleyebilir:
-        # "networkx>=3.2",
-        # "matplotlib>=3.8",
+        "networkx>=3.2",
+        "matplotlib>=3.8",
     ],
     "Arayüz ve Bonus Özellikler": [
         # Arayüz / etkileşimli graf ekibi gerekli kütüphaneleri aşağıya ekleyebilir:
