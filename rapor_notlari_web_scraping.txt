@@ -1,0 +1,363 @@
+================================================================================
+2026-2027 BTÜ BİLGİSAYAR MÜHENDİSLİĞİ PYTHON PROGRAMLAMA DÖNEM PROJESİ
+WEB SCRAPING, OPENALEX VE VERİ NORMALİZASYONU — RAPOR NOTLARI
+================================================================================
+
+Bu dosya, dönem projesi raporunun "Veri Toplama, Temizleme ve Normalizasyon"
+bölümünü yazarken doğrudan referans alınması amacıyla hazırlanmıştır.
+
+
+--------------------------------------------------------------------------------
+1. KAPSAM VE GENEL ÖZET
+--------------------------------------------------------------------------------
+- Proje kapsamı Türkiye'deki üniversitelerin Bilgisayar Mühendisliği (CS/CENG)
+  bölümleriyle sınırlandırılmıştır.
+- Yapılandırma dosyasında (config/universities.json) toplam 39 Türk üniversitesi
+  tanımlanmış; çalışma alanlarıyla birlikte temizlenen nihai veri setinde
+  38 üniversite kapsanmıştır (yönergedeki minimum 30 üniversite şartı aşılmıştır).
+- Toplam 943 ham akademisyen kaydı toplanmış, çalışma alanı boş olan 273 kayıt
+  elenerek 670 temiz akademisyen kaydı ve 453 benzersiz çalışma alanı elde
+  edilmiştir (akademisyen başına ortalama 5.30 çalışma alanı).
+- Çıktılar hem JSON (data/processed/academics.json) hem de UTF-8 CSV
+  (data/processed/academics.csv) formatlarında üretilmiştir.
+
+
+--------------------------------------------------------------------------------
+2. KULLANILAN KÜTÜPHANELER VE TEKNOLOJİLER
+--------------------------------------------------------------------------------
+- Python 3.14
+- requests: Statik web sayfalarına, AVESİS portallarına ve OpenAlex REST API'ye
+  HTTP/HTTPS istekleri göndermek için kullanıldı.
+- BeautifulSoup4 (bs4): HTML dokümanlarını ayrıştırmak (DOM parsing), CSS
+  seçicilerle akademisyen ad/unvan/çalışma alanı bilgilerini çıkarmak için
+  kullanıldı.
+- Selenium & Playwright (Headless Chrome): İTÜ, Sabancı ve Özyeğin gibi
+  akademisyen listesini JavaScript (SPA/AJAX) ile dinamik olarak yükleyen bölüm
+  sayfalarını gerçek tarayıcıda işleyip (render) tam HTML'i elde etmek için
+  kullanıldı. BrowserDepartmentScraper sınıfı önce Selenium'u dener; yerel ağ
+  veya sürücü (chromedriver) kısıtı durumunda otomatik olarak Playwright'ın
+  yerel Chrome kanalına geçiş yapar.
+- OpenAlex REST API (https://api.openalex.org/authors): Bölüm web sayfalarında
+  anahtar kelimesi (keyword) listelenmeyen veya eksik olan akademisyenlerin
+  bilimsel yayınlarına dayalı araştırma konularını (x_concepts ve topics)
+  tamamlamak için kullanıldı.
+- Standart Python kütüphaneleri: abc (soyut sınıflar), dataclasses (OOP veri
+  modelleri), re (düzenli ifadelerle unvan ayırma ve gizlilik denetimi),
+  json, csv, time (rate-limiting), logging, concurrent.futures (çok iş parçacıklı
+  OpenAlex sorguları), argparse (komut satırı arayüzü).
+
+
+--------------------------------------------------------------------------------
+3. HİBRİT VERİ TOPLAMA STRATEJİSİ (3 YÖNTEM + OPENALEX)
+--------------------------------------------------------------------------------
+Üniversite web sitelerinin HTML yapıları birbirinden farklı olduğu için tüm
+üniversiteler tek bir yapılandırma dosyasında (config/universities.json)
+tanımlanmış ve 3 farklı tarama yöntemi uygulanmıştır:
+
+A) Doğrudan Statik HTML Tarama — requests + BeautifulSoup (8 Üniversite)
+   - Çalışma alanları doğrudan kadro sayfasında yer alanlar:
+     * Bursa Teknik Üniversitesi (BTÜ) - mdbf.btu.edu.tr
+     * Bilkent Üniversitesi - w3.cs.bilkent.edu.tr
+     * Koç Üniversitesi - eng.ku.edu.tr
+     * Dokuz Eylül Üniversitesi - ceng.deu.edu.tr
+   - Kadro listesi BS4 ile çekilip çalışma alanları OpenAlex ile zenginleştirilenler:
+     * Boğaziçi Üniversitesi - cmpe.bogazici.edu.tr
+     * TOBB Ekonomi ve Teknoloji Üniversitesi - etu.edu.tr
+     * İzmir Yüksek Teknoloji Enstitüsü (İYTE) - ceng.iyte.edu.tr
+     * Ege Üniversitesi - ceng.ege.edu.tr
+
+B) Dinamik JS Sayfaları — Headless Chrome (Selenium/Playwright) + BS4 (3 Üniversite)
+   - İstanbul Teknik Üniversitesi (İTÜ) - bm.itu.edu.tr (OpenAlex ile zenginleştirildi)
+   - Sabancı Üniversitesi - cs.sabanciuniv.edu (kadro listesi headless tarayıcıyla,
+     her akademisyenin detay sayfasındaki "Areas of Interest" alanı ise
+     BeautifulSoup ile doğrudan çekildi)
+   - Özyeğin Üniversitesi - cs.ozyegin.edu.tr
+
+C) AVESİS Portalları — Ortak AvesisScraper Sınıfı (28 Üniversite)
+   - Türkiye'deki birçok üniversitenin ortak kullandığı AVESİS (Akademik Veri
+     Yönetim Sistemi) portallarının kamuya açık araştırmacı arama uç noktasından
+     (/proxy/search/search_user/_search) yalnızca Bilgisayar Mühendisliği
+     bölümü filtrelenerek 50'şer kayıtlık sayfalar halinde akademisyenler ve
+     WoS/Scopus/AVESİS araştırma alanları çekildi.
+   - Kapsanan AVESİS üniversiteleri: ODTÜ, YTÜ, Bursa Uludağ, Gazi, Ankara,
+     Marmara, Eskişehir Osmangazi, Kocaeli, KTÜ, Erciyes, Akdeniz, Çukurova,
+     Ondokuz Mayıs, Süleyman Demirel, İstanbul, İstanbul-Cerrahpaşa, Çanakkale
+     Onsekiz Mart, Trakya, Atatürk, Manisa Celal Bayar, Galatasaray, Van Yüzüncü
+     Yıl, Ankara Yıldırım Beyazıt, Erzincan Binali Yıldırım, Yozgat Bozok,
+     Bilecik Şeyh Edebali, Kayseri, Isparta Uygulamalı Bilimler.
+
+D) OpenAlex Zenginleştirme (OpenAlexEnricher)
+   - Her üniversitenin OpenAlex Institution ID'si config/universities.json'da
+     saklandı.
+   - Akademisyen başına ayrı istek atmak yerine kurum bazlı toplu sorgu
+     (batch fetch: field.id=17 Computer Science) + Türkçe karakterlere toleranslı
+     isim eşleştirmesi (ç->c, ğ->g, ı/İ->i, ö->o, ş->s, ü->u) uygulandı.
+   - Elde edilen sonuçlar data/raw/openalex_cache.json dosyasında önbelleklendi;
+     tekrar çalıştırmalarda gereksiz API çağrısı yapılmadı.
+   - Toplam 115 akademisyenin çalışma alanları OpenAlex ile zenginleştirildi.
+
+
+--------------------------------------------------------------------------------
+4. NESNE YÖNELİMLİ (OOP) KOD MİMARİSİ
+--------------------------------------------------------------------------------
+- Academic & UniversityConfig (scraper/models.py):
+  Veri varlıklarını ve JSON/CSV dönüşüm metotlarını kapsülleyen dataclass'lar.
+- BaseScraper (scraper/base_scraper.py):
+  ABC (Abstract Base Class) soyut temel sınıfı. Ortak HTTP oturumu, User-Agent,
+  bekleme süresi (rate-limiting) ve scrape() soyut metodunu tanımlar.
+- AvesisScraper (scraper/avesis_scraper.py):
+  BaseScraper'dan türeyerek AVESİS portallarını sayfalama ve retry ile tarar.
+- Bs4DepartmentScraper & BrowserDepartmentScraper (scraper/html_scrapers.py):
+  Kalıtım (inheritance) ile statik HTML ve dinamik JS sayfalarını ortak ayrıştırıcı
+  arayüzü üzerinden işler.
+- OpenAlexEnricher (scraper/openalex_enricher.py):
+  Önbellekli, çok iş parçacıklı ve kota dostu OpenAlex istemcisi.
+- DataNormalizer (scraper/normalizer.py):
+  Temizleme, eş anlamlı birleştirme, tekilleştirme ve gizlilik doğrulama sınıfı.
+- DataExporter (scraper/exporter.py):
+  Ham veri, temiz JSON, temiz CSV ve özet rapor (scraping_report.json) üreticisi.
+
+
+--------------------------------------------------------------------------------
+5. MİMARİ KARAR: NEDEN SCRAPY YERİNE MODÜLER OOP MİMARİSİ SEÇİLDİ?
+--------------------------------------------------------------------------------
+Veri toplama mimarisi tasarlanırken Python ekosisteminin en bilinen web
+crawling framework'ü olan Scrapy (https://github.com/scrapy/scrapy) incelenmiş
+ve proje gereksinimleriyle karşılaştırılmıştır. Yapılan değerlendirme sonucunda
+özel OOP tabanlı modüler mimarinin (requests + BeautifulSoup4 + Selenium/Playwright)
+bu proje için daha uygun olduğuna karar verilmiştir:
+
+- Proje Ölçeği ve Gereksiz Karmaşıklıktan Kaçınma: Scrapy, Twisted tabanlı
+  asenkron motoruyla yüz binlerce/milyonlarca sayfanın taranması için güçlüdür.
+  Bu projede ise 39 üniversitenin hedefli akademik kadro sayfaları taranmakta
+  ve mevcut yapı tüm taramayı yaklaşık 64 saniyede tamamlamaktadır.
+- JavaScript ile Yüklenen Sayfalar: Scrapy varsayılan olarak JavaScript
+  çalıştırmaz; İTÜ, Sabancı ve Özyeğin gibi dinamik sayfalar için ek
+  scrapy-playwright ve asenkron reactor yapılandırması gerekir. Mevcut
+  mimaride headless Chrome (Selenium/Playwright) doğrudan entegre edilmiştir.
+- Ders Yönergesi ve Kod Okunabilirliği: Yönergede BeautifulSoup ve Selenium
+  gibi kütüphaneler ile kendi OOP tasarımının geliştirilmesi vurgulanmaktadır.
+  Saf Python sınıflarıyla (BaseScraper -> alt sınıflar) kurulan mimari,
+  framework bağımlılığı olmadan tüm grup üyeleri tarafından kolayca okunup
+  savunulabilir düzeydedir.
+- Bakım ve Genişletilebilirlik: Tüm üniversite kaynakları config/universities.json
+  dosyasında tutulduğu için yeni üniversite eklemek veya mevcut seçiciyi
+  güncellemek minimum kod değişikliğiyle yapılabilmektedir.
+
+
+--------------------------------------------------------------------------------
+6. VERİ TEMİZLEME VE NORMALİZASYON KALİTESİ
+--------------------------------------------------------------------------------
+Graf yapılarının (özellikle Akademisyen-Alan, Alan ve Benzerlik graflarının)
+parçalanmaması için kapsamlı bir normalizasyon hattı kuruldu:
+
+1. Türkçe-İngilizce Eş Anlamlı Birleştirme (AREA_SYNONYMS - 200+ kural):
+   - "Yapay Zeka", "Yapay Zekâ", "AI", "Computer Science, Artificial Intelligence"
+     -> "Artificial Intelligence"
+   - "Makine Öğrenmesi", "Yapay Öğrenme", "ML", "Computer Learning",
+     "Bilgisayarda Öğrenme" -> "Machine Learning"
+   - "Derin Öğrenme", "DL" -> "Deep Learning"
+   - "Bilgisayarlı Görü", "Bilgisayarlı Görme", "CV" -> "Computer Vision"
+   - "Doğal Dil İşleme", "Bilişimsel Dilbilim", "NLP" -> "Natural Language Processing"
+   - "Siber Güvenlik", "Bilgi Güvenliği", "Ağ Güvenliği", "Information Security"
+     -> "Cybersecurity"
+   - "Veri Tabanı", "Veritabanı Sistemleri", "Data Management" -> "Database Systems"
+   - "Modelleme ve Simülasyon", "Simulation and Modelling", "Simülasyon"
+     -> "Modeling and Simulation"
+   - "Bulanık Mantık", "Fuzzy Sets and Systems" -> "Fuzzy Logic"
+   - Ayrıca bileşik Türkçe ifadeler ("Derin Öğrenme ve Makine Öğrenmesi" gibi)
+     parçalanarak ayrı standart alanlara dönüştürüldü.
+
+2. Üst-Alt Alan Ayrımının Korunması:
+   - "Artificial Intelligence", "Machine Learning" ve "Deep Learning" gibi
+     hiyerarşik ilişkili alanlar eş anlamlı kabul edilmeyip ayrı standart
+     düğümler olarak korundu (böylece bonus özellikteki Alan Hiyerarşisi de
+     desteklenir).
+
+3. Aşırı Genel / Gürültü Etiketlerinin Elenmesi (STOP_AREAS):
+   - Tüm akademisyenleri yapay olarak tek düğümde birleştirecek "Computer Science",
+     "Computer Sciences", "General Computer Science", "Engineering",
+     "Multidisciplinary", "Natural Sciences (SCI)", "Social Sciences & Humanities",
+     "Other" gibi genel üst başlıklar filtrelendi.
+
+4. İsim ve Unvan Standartlaştırma:
+   - AVESİS'ten tamamı büyük harfle gelen isimler ("BURAK FERİT AKTAN") Türkçe
+     İ/I kurallarına göre düzeltildi ("Burak Ferit Aktan").
+   - Başta kalan "(Dr.)" gibi parantez artıkları temizlendi.
+   - Unvanlar standart Türkçe akademik unvanlara ("Prof. Dr.", "Doç. Dr.",
+     "Dr. Öğr. Üyesi", "Öğr. Gör.", "Arş. Gör.") çevrildi; "Assoc. Prof." ve
+     "Asst. Prof." ifadelerinin "Prof." ile karışmaması için öncelik sırası
+     uygulandı.
+
+5. Normalizasyonun Etkisi:
+   - Ek eş anlamlı birleştirmeleri ve gürültü temizliği sonrasında benzersiz
+     çalışma alanı sayısı 563'ten 453'e indirilerek graf kalitesi belirgin
+     biçimde artırıldı.
+
+
+--------------------------------------------------------------------------------
+7. GİZLİLİK VE KİŞİSEL VERİ GÜVENLİĞİ
+--------------------------------------------------------------------------------
+- Proje kuralları gereği yalnızca kamuya açık bilgiler (ad, unvan, üniversite,
+  birim, çalışma alanları) toplandı.
+- E-posta, telefon numarası ve fotoğraf URL'leri ayrıştırma aşamasında alınmadı.
+- Ek güvence olarak DataNormalizer içinde regex tabanlı gizlilik filtresi
+  (EMAIL_PATTERN, PHONE_PATTERN, URL_PATTERN) uygulandı.
+- Son çıktı dosyaları üzerinde yapılan doğrulamada 0 e-posta ve 0 kişisel
+  iletişim bilgisi sızıntısı olduğu teyit edildi.
+
+
+--------------------------------------------------------------------------------
+8. KARŞILAŞILAN ZORLUKLAR VE ÇÖZÜMLER
+--------------------------------------------------------------------------------
+1. JavaScript ile Yüklenen Sayfalar (İTÜ, Sabancı, Özyeğin):
+   - Sadece requests/BeautifulSoup ile boş içerik döndüğü tespit edildi.
+   - Çözüm: BrowserDepartmentScraper sınıfında headless Chrome (Selenium +
+     Playwright) ile sayfa render edildikten sonra BeautifulSoup ayrıştırması
+     yapıldı.
+
+2. Selenium Driver İndirme TLS Sertifika Hatası:
+   - Kurumsal/yerel ağ sertifika kısıtı nedeniyle SeleniumManager chromedriver
+     indiremediğinde hata verdi.
+   - Çözüm: Selenium başarısız olduğunda yerel kurulu Chrome'u doğrudan kullanan
+     Playwright kanalına otomatik geçiş (fallback) eklendi.
+
+3. AVESİS Sayfalama Sınırı ve Geçici Zaman Aşımı:
+   - AVESİS arama proxy'si tek istekte en fazla 50 kayıt döndürmektedir ve bazı
+     üniversite sunucuları (ör. Erciyes) yoğunlukta geç yanıt verebilmektedir.
+   - Çözüm: 50'lik offset sayfalaması, 30 saniye zaman aşımı ve otomatik yeniden
+     deneme (retry) mekanizması eklendi.
+
+4. OpenAlex Ücretsiz IP Günlük Kota Sınırı (HTTP 429):
+   - Akademisyen başına tekil istek atıldığında ücretsiz anonim IP kotası hızla
+     doldu.
+   - Çözüm: Üniversite başına tek istek atan kurum bazlı toplu sorgu (batch)
+     yapısına geçildi, 429 yanıtlarının önbelleğe boş yazılması engellendi ve
+     isteğe bağlı ücretsiz API anahtarı (--openalex-api-key) desteği eklendi.
+
+5. Türkçe Büyük/Küçük Harf Dönüşüm Çakışması:
+   - Türkçe küçük harf dönüşümünde İngilizce "Information" -> "ınformation"
+     haline gelerek İngilizce sözlük eşleşmesini kaçırabiliyordu.
+   - Çözüm: Sözlük aramasında hem İngilizce `.lower()` hem de Türkçe
+     `turkish_lower()` anahtarları birlikte kontrol edildi.
+
+
+--------------------------------------------------------------------------------
+9. NİHAİ VERİ SETİ İSTATİSTİKLERİ (data/processed/scraping_report.json)
+--------------------------------------------------------------------------------
+- Kapsanan Üniversite Sayısı     : 38 / 39
+- Ham Akademisyen Kaydı          : 943
+- Temiz Akademisyen Sayısı       : 670
+- Benzersiz Çalışma Alanı        : 453
+- Akademisyen Başına Ort. Alan   : 5.30
+
+Kaynak Dağılımı:
+- avesis                           : 483
+- web_scraping_bs4+openalex        :  69
+- web_scraping_bs4                 :  54
+- web_scraping_playwright+openalex :  36
+- web_scraping_playwright          :  18
+- avesis+openalex                  :  10
+
+En Sık Görülen İlk 15 Çalışma Alanı:
+ 1. Artificial Intelligence      (436)
+ 2. Software Engineering         (214)
+ 3. Information Systems          (173)
+ 4. Computer Vision              (144)
+ 5. Computer Graphics            (124)
+ 6. Computer Networks            (121)
+ 7. Image Processing             (106)
+ 8. Pattern Recognition          (101)
+ 9. Neural Networks              ( 99)
+10. Machine Learning             ( 95)
+11. Algorithms                   ( 94)
+12. Computational Theory         ( 94)
+13. Cybersecurity                ( 93)
+14. Computer Architecture        ( 80)
+15. Natural Language Processing  ( 73)
+
+
+--------------------------------------------------------------------------------
+10. ADIM ADIM GELİŞTİRME SÜRECİ VE PROGRAMIN ÇALIŞMA AKIŞI
+    (SONRAKİ EKİP ARKADAŞLARI VE SUNUM SAVUNMASI İÇİN REHBER)
+--------------------------------------------------------------------------------
+A) Geliştirme Sürecinde İzlenen Adımlar:
+   1. Proje yönergesinin analizi (en az 30 Türk üniversitesi, OOP, BeautifulSoup
+      ve Selenium + OpenAlex, JSON/CSV çıktı, kişisel veri yasağı).
+   2. Python 3.14 ortamı ve kütüphane kurulumlarının (install_requirements.py)
+      hazırlanması.
+   3. 60+ Türk üniversitesinin taranmasıyla 28 aktif AVESİS portalı ve 11
+      doğrudan bölüm sayfasının (BTÜ, Bilkent, Koç, DEÜ, Boğaziçi, TOBB ETÜ,
+      İYTE, Ege, İTÜ, Sabancı, Özyeğin) doğrulanıp OpenAlex kurum ID'leriyle
+      config/universities.json dosyasına kaydedilmesi (toplam 39 üniversite).
+   4. OOP tabanlı modüler scraper sınıflarının geliştirilmesi.
+   5. 4 üniversitelik pilot test (BTÜ, Bilkent, İTÜ, ODTÜ) ile unvan önceliği,
+      Türkçe İ/I küçük harf dönüşümü ve iletişim satırı sızıntısı hatalarının
+      tespit edilip giderilmesi.
+   6. 39 üniversitenin tamamının taranması, OpenAlex batch optimizasyonu,
+      Sabancı detay sayfası çekimi ve Erciyes retry geliştirmesi.
+   7. Tüm çalışma alanlarının tek tek denetlenmesiyle 200+ eş anlamlı kuralının
+      ve gürültü filtresinin eklenmesi (563 -> 453 benzersiz alan).
+   8. Scrapy framework'ü ile mimari karşılaştırma yapılıp dokümantasyonun
+      tamamlanması.
+
+B) `py run_scraper.py` Çalıştırıldığında Kodun İçindeki 6 Adımlı Akış:
+   Adım 1 — Yapılandırma Okuma (run_scraper.py -> scraper/models.py):
+            config/universities.json okunur, her satır UniversityConfig nesnesi
+            haline getirilir.
+   Adım 2 — Uygun Scraper ile Veri Çekme (scraper/base_scraper.py ve alt sınıflar):
+            scraper_type değerine göre ilgili sınıf çağrılır:
+            * "bs4_custom"     -> Bs4DepartmentScraper (requests + BeautifulSoup)
+            * "browser_custom" -> BrowserDepartmentScraper (Selenium / Playwright
+                                  headless Chrome + BeautifulSoup)
+            * "avesis"         -> AvesisScraper (AVESİS /proxy/search sayfalamalı)
+            Her akademisyen Academic nesnesi olarak toplanır (e-posta, telefon,
+            fotoğraf alınmaz).
+   Adım 3 — Ham Veri Yedekleme (scraper/exporter.py):
+            Toplanan 943 ham kayıt data/raw/raw_academics.json dosyasına yazılır.
+            Sonradan `py run_scraper.py --from-raw` ile sitelere tekrar istek
+            atmadan saniyeler içinde normalizasyon güncellenebilir.
+   Adım 4 — OpenAlex Zenginleştirme (scraper/openalex_enricher.py):
+            Alanı eksik/az olan akademisyenler için önce yerel önbelleğe
+            (data/raw/openalex_cache.json) bakılır; yoksa OpenAlex API'den kurum
+            ID'siyle toplu CS yazar listesi çekilip isim eşleştirmesiyle alanlar
+            eklenir.
+   Adım 5 — Temizleme, Normalizasyon ve Gizlilik Kontrolü (scraper/normalizer.py):
+            İsim/unvan düzeltilir, 200+ eş anlamlı kuralıyla alanlar standart
+            İngilizce terimlere indirgenir, genel gürültü etiketleri ve boş
+            alanlı kayıtlar elenir, regex ile gizlilik doğrulaması yapılır.
+   Adım 6 — Nihai Çıktı Üretimi (scraper/exporter.py):
+            data/processed/academics.json, data/processed/academics.csv ve
+            data/processed/scraping_report.json dosyaları oluşturulur.
+
+C) Graf ve Arayüz Geliştirecek Ekip Arkadaşları İçin Kullanım Notu:
+   - Graf yapılarını doğrudan `data/processed/academics.json` veya
+     `data/processed/academics.csv` üzerinden okuyabilirsiniz.
+   - JSON'da her kayıt şu alanlara sahiptir:
+     id, name, title, university, department, research_areas (liste), source.
+   - CSV'de `research_areas` sütunu noktalı virgül ("; ") ile ayrılmıştır;
+     Python'da `[a.strip() for a in row["research_areas"].split(";") if a.strip()]`
+     şeklinde listeye çevirebilirsiniz (UTF-8 BOM için `encoding="utf-8-sig"`).
+   - Graf veya arayüz için ekleyeceğiniz yeni kütüphaneleri (networkx, matplotlib,
+     streamlit, pyvis vb.) ortak kurulum scripti olan `install_requirements.py`
+     dosyasındaki ilgili bölüme eklemeniz yeterlidir.
+
+
+--------------------------------------------------------------------------------
+11. RAPOR İÇİN YAPAY ZEKÂ KULLANIM BEYANI TASLAĞI (ZORUNLU KURAL)
+--------------------------------------------------------------------------------
+Not: Proje yönergesinin 8. maddesi gereği yapay zekâ araçlarından hangi kısımda
+ve nasıl yararlanıldığı raporda mutlaka belirtilmelidir. Aşağıdaki paragrafı
+raporunuza uygun biçimde ekleyebilirsiniz:
+
+"Bu projenin veri toplama ve normalizasyon modülünün geliştirilmesinde yapay
+zekâ destekli kodlama asistanından (Antigravity / Gemini) yararlanılmıştır.
+Yapay zekâ desteği; Türkiye'deki üniversitelerin Bilgisayar Mühendisliği
+akademik kadro ve AVESİS bağlantılarının tespit edilmesi, OOP tabanlı scraper
+mimarisinin (BaseScraper, AvesisScraper, Bs4DepartmentScraper,
+BrowserDepartmentScraper, OpenAlexEnricher, DataNormalizer) tasarlanması,
+HTML/CSS seçicilerinin doğrulanması ve Türkçe-İngilizce çalışma alanı
+normalizasyon sözlüğünün oluşturulması aşamalarında kullanılmıştır. Üretilen
+tüm kodlar ve veri çıktıları ekip tarafından test edilmiş, incelenmiş ve
+doğrulanmıştır."
+================================================================================

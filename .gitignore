@@ -1,0 +1,36 @@
+# Python önbellek ve derleme dosyaları
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Sanal ortamlar
+.venv/
+venv/
+env/
+ENV/
+
+# Ortam değişkenleri ve gizli anahtarlar (örn. OPENALEX_API_KEY)
+.env
+.env.local
+
+# IDE ve editör ayarları
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# İşletim sistemi geçici dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Log ve geçici çıktı dosyaları
+*.log
+tmp/
+temp/
+
+# Jupyter Notebook geçici kayıtları
+.ipynb_checkpoints/

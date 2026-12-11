@@ -1,0 +1,392 @@
+[
+  {
+    "code": "btu",
+    "university": "Bursa Teknik Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://mdbf.btu.edu.tr/tr/bilgisayar/sayfa/akademikkadro",
+    "scraper_type": "bs4_custom",
+    "parser": "btu",
+    "openalex_id": "I192257213",
+    "notes": "Bölüm web sayfasından BeautifulSoup ile doğrudan ad, unvan ve çalışma alanları çekilir."
+  },
+  {
+    "code": "bilkent",
+    "university": "Bilkent Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://w3.cs.bilkent.edu.tr/faculty-members/",
+    "scraper_type": "bs4_custom",
+    "parser": "bilkent",
+    "openalex_id": "I168864056",
+    "notes": "Bölüm web sayfasından BeautifulSoup ile doğrudan ad, unvan ve araştırma alanları çekilir."
+  },
+  {
+    "code": "koc",
+    "university": "Koç Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://eng.ku.edu.tr/en/computer-engineering/people/faculty/",
+    "scraper_type": "bs4_custom",
+    "parser": "koc",
+    "openalex_id": "I1351752",
+    "notes": "Bölüm web sayfasından BeautifulSoup ile doğrudan ad, unvan ve araştırma alanları çekilir."
+  },
+  {
+    "code": "deu",
+    "university": "Dokuz Eylül Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://ceng.deu.edu.tr/ogretim-uyeleri/",
+    "scraper_type": "bs4_custom",
+    "parser": "deu",
+    "openalex_id": "I193615760",
+    "notes": "Bölüm web sayfasından BeautifulSoup ile doğrudan ad, unvan ve araştırma alanları çekilir."
+  },
+  {
+    "code": "boun",
+    "university": "Boğaziçi Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://cmpe.bogazici.edu.tr/people/faculty",
+    "scraper_type": "bs4_custom",
+    "parser": "boun",
+    "openalex_id": "I4405392",
+    "notes": "Kadro listesi BeautifulSoup ile çekilir, çalışma alanları OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "tobb_etu",
+    "university": "TOBB Ekonomi ve Teknoloji Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://www.etu.edu.tr/tr/bolum/bilgisayar-muhendisligi/akademik-kadro",
+    "scraper_type": "bs4_custom",
+    "parser": "tobb",
+    "openalex_id": "I13236232",
+    "notes": "Kadro listesi BeautifulSoup ile çekilir, çalışma alanları OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "iyte",
+    "university": "İzmir Yüksek Teknoloji Enstitüsü",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://ceng.iyte.edu.tr/tr/kisiler/",
+    "scraper_type": "bs4_custom",
+    "parser": "iyte",
+    "openalex_id": "I120217413",
+    "notes": "Kadro listesi BeautifulSoup ile çekilir, çalışma alanları OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "ege",
+    "university": "Ege Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://ceng.ege.edu.tr/tr-2821/ogretim_uyeleri.html",
+    "scraper_type": "bs4_custom",
+    "parser": "ege",
+    "openalex_id": "I41641357",
+    "notes": "Kadro listesi BeautifulSoup ile çekilir, çalışma alanları OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "itu",
+    "university": "İstanbul Teknik Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://bm.itu.edu.tr/personel/ogretim-uyeleri",
+    "scraper_type": "browser_custom",
+    "parser": "itu",
+    "openalex_id": "I48912391",
+    "notes": "JavaScript ile yüklenen kadro sayfası headless tarayıcı + BeautifulSoup ile taranır, OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "sabanci",
+    "university": "Sabancı Üniversitesi",
+    "department": "Bilgisayar Bilimi ve Mühendisliği",
+    "url": "https://cs.sabanciuniv.edu/en/people/faculty",
+    "scraper_type": "browser_custom",
+    "parser": "sabanci",
+    "openalex_id": "I134235054",
+    "notes": "JavaScript ile yüklenen kadro sayfası headless tarayıcı + BeautifulSoup ile taranır, OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "ozyegin",
+    "university": "Özyeğin Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://cs.ozyegin.edu.tr/en/faculty-members",
+    "scraper_type": "browser_custom",
+    "parser": "ozyegin",
+    "openalex_id": "I44925452",
+    "notes": "JavaScript ile yüklenen kadro sayfası headless tarayıcı + BeautifulSoup ile taranır, OpenAlex ile zenginleştirilir."
+  },
+  {
+    "code": "odtu",
+    "university": "Orta Doğu Teknik Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.metu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I201799495",
+    "notes": "AVESİS portalından bölüm bazlı akademisyen ve WoS/Scopus/AVESİS araştırma alanları çekilir."
+  },
+  {
+    "code": "ytu",
+    "university": "Yıldız Teknik Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.yildiz.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I4101805",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "uludag",
+    "university": "Bursa Uludağ Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.uludag.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["BİLGİSAYAR MÜHENDİSLİĞİ"],
+    "openalex_id": "I131835042",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "gazi",
+    "university": "Gazi Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.gazi.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I95634034",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "ankara",
+    "university": "Ankara Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.ankara.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I149218525",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "marmara",
+    "university": "Marmara Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.marmara.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I74897591",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "esogu",
+    "university": "Eskişehir Osmangazi Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.ogu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ"],
+    "openalex_id": "I51209816",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "kocaeli",
+    "university": "Kocaeli Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.kocaeli.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I51826884",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "ktu",
+    "university": "Karadeniz Teknik Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.ktu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I162720556",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "erciyes",
+    "university": "Erciyes Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.erciyes.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I87673952",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "akdeniz",
+    "university": "Akdeniz Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.akdeniz.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I197907453",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "cukurova",
+    "university": "Çukurova Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.cu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I55931168",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "omu",
+    "university": "Ondokuz Mayıs Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.omu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I227306068",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "sdu",
+    "university": "Süleyman Demirel Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.sdu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I175124709",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "istanbul",
+    "university": "İstanbul Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.istanbul.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü ", "Bilgisayar Mühendisliği Bölümü", "Bilgisayar Bilimleri Bölümü"],
+    "openalex_id": "I67581229",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "iuc",
+    "university": "İstanbul Üniversitesi-Cerrahpaşa",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.iuc.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I4210112471",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "comu",
+    "university": "Çanakkale Onsekiz Mart Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.comu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I115953327",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "trakya",
+    "university": "Trakya Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.trakya.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["BİLGİSAYAR MÜHENDİSLİĞİ"],
+    "openalex_id": "I12387023",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "ataturk",
+    "university": "Atatürk Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.atauni.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I64134780",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "mcbu",
+    "university": "Manisa Celal Bayar Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.mcbu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["BİLGİSAYAR MÜHENDİSLİĞİ"],
+    "openalex_id": "I16748637",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "gsu",
+    "university": "Galatasaray Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.gsu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisligi"],
+    "openalex_id": "I94294566",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "yyu",
+    "university": "Van Yüzüncü Yıl Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.yyu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I118567650",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "aybu",
+    "university": "Ankara Yıldırım Beyazıt Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.aybu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I4210150808",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "ebyu",
+    "university": "Erzincan Binali Yıldırım Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.ebyu.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "I176037994",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "bozok",
+    "university": "Yozgat Bozok Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.bozok.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği"],
+    "openalex_id": "I2799303410",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "bilecik",
+    "university": "Bilecik Şeyh Edebali Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.bilecik.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["BİLGİSAYAR MÜHENDİSLİĞİ"],
+    "openalex_id": "",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "kayseri",
+    "university": "Kayseri Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.kayseri.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "",
+    "notes": "AVESİS portalından çekilir."
+  },
+  {
+    "code": "isubu",
+    "university": "Isparta Uygulamalı Bilimler Üniversitesi",
+    "department": "Bilgisayar Mühendisliği",
+    "url": "https://avesis.isparta.edu.tr",
+    "scraper_type": "avesis",
+    "avesis_departments": ["Bilgisayar Mühendisliği Bölümü"],
+    "openalex_id": "",
+    "notes": "AVESİS portalından çekilir."
+  }
+]

@@ -1,0 +1,306 @@
+{
+  "generated_at": "2026-12-11T09:37:17",
+  "summary": {
+    "total_universities": 38,
+    "total_academics": 670,
+    "unique_research_areas": 453,
+    "average_areas_per_academic": 5.3
+  },
+  "normalization_stats": {
+    "raw_records": 943,
+    "duplicates_merged": 0,
+    "dropped_invalid_name": 0,
+    "dropped_no_areas": 273,
+    "privacy_filtered_tokens": 0,
+    "final_records": 670
+  },
+  "openalex_stats": {
+    "queried": 355,
+    "enriched": 115
+  },
+  "source_breakdown": {
+    "avesis": 483,
+    "web_scraping_bs4+openalex": 69,
+    "web_scraping_bs4": 54,
+    "web_scraping_playwright+openalex": 36,
+    "web_scraping_playwright": 18,
+    "avesis+openalex": 10
+  },
+  "top_30_research_areas": [
+    {
+      "area": "Artificial Intelligence",
+      "count": 436
+    },
+    {
+      "area": "Software Engineering",
+      "count": 214
+    },
+    {
+      "area": "Information Systems",
+      "count": 173
+    },
+    {
+      "area": "Computer Vision",
+      "count": 144
+    },
+    {
+      "area": "Computer Graphics",
+      "count": 124
+    },
+    {
+      "area": "Computer Networks",
+      "count": 121
+    },
+    {
+      "area": "Image Processing",
+      "count": 106
+    },
+    {
+      "area": "Pattern Recognition",
+      "count": 101
+    },
+    {
+      "area": "Neural Networks",
+      "count": 99
+    },
+    {
+      "area": "Machine Learning",
+      "count": 95
+    },
+    {
+      "area": "Algorithms",
+      "count": 94
+    },
+    {
+      "area": "Computational Theory",
+      "count": 94
+    },
+    {
+      "area": "Cybersecurity",
+      "count": 93
+    },
+    {
+      "area": "Computer Architecture",
+      "count": 80
+    },
+    {
+      "area": "Natural Language Processing",
+      "count": 73
+    },
+    {
+      "area": "Database Systems",
+      "count": 67
+    },
+    {
+      "area": "Data Structures",
+      "count": 64
+    },
+    {
+      "area": "Computer Hardware",
+      "count": 54
+    },
+    {
+      "area": "Signal Processing",
+      "count": 51
+    },
+    {
+      "area": "Biomedical Informatics",
+      "count": 46
+    },
+    {
+      "area": "Programming Languages",
+      "count": 41
+    },
+    {
+      "area": "Bioinformatics",
+      "count": 33
+    },
+    {
+      "area": "Human-Computer Interaction",
+      "count": 31
+    },
+    {
+      "area": "Modeling and Simulation",
+      "count": 30
+    },
+    {
+      "area": "Evolutionary Computation",
+      "count": 30
+    },
+    {
+      "area": "Robotics",
+      "count": 29
+    },
+    {
+      "area": "Cryptography",
+      "count": 27
+    },
+    {
+      "area": "Control Systems",
+      "count": 26
+    },
+    {
+      "area": "Electrical and Electronics Engineering",
+      "count": 25
+    },
+    {
+      "area": "Telecommunications",
+      "count": 25
+    }
+  ],
+  "universities": [
+    {
+      "university": "Orta Doğu Teknik Üniversitesi",
+      "academic_count": 47
+    },
+    {
+      "university": "İstanbul Teknik Üniversitesi",
+      "academic_count": 36
+    },
+    {
+      "university": "Gazi Üniversitesi",
+      "academic_count": 35
+    },
+    {
+      "university": "Yıldız Teknik Üniversitesi",
+      "academic_count": 32
+    },
+    {
+      "university": "Marmara Üniversitesi",
+      "academic_count": 31
+    },
+    {
+      "university": "İstanbul Üniversitesi-Cerrahpaşa",
+      "academic_count": 31
+    },
+    {
+      "university": "Karadeniz Teknik Üniversitesi",
+      "academic_count": 26
+    },
+    {
+      "university": "Kocaeli Üniversitesi",
+      "academic_count": 24
+    },
+    {
+      "university": "Çukurova Üniversitesi",
+      "academic_count": 22
+    },
+    {
+      "university": "İzmir Yüksek Teknoloji Enstitüsü",
+      "academic_count": 21
+    },
+    {
+      "university": "Bilkent Üniversitesi",
+      "academic_count": 20
+    },
+    {
+      "university": "Bursa Teknik Üniversitesi",
+      "academic_count": 20
+    },
+    {
+      "university": "Erciyes Üniversitesi",
+      "academic_count": 20
+    },
+    {
+      "university": "Eskişehir Osmangazi Üniversitesi",
+      "academic_count": 20
+    },
+    {
+      "university": "Galatasaray Üniversitesi",
+      "academic_count": 19
+    },
+    {
+      "university": "Sabancı Üniversitesi",
+      "academic_count": 18
+    },
+    {
+      "university": "Akdeniz Üniversitesi",
+      "academic_count": 16
+    },
+    {
+      "university": "Boğaziçi Üniversitesi",
+      "academic_count": 15
+    },
+    {
+      "university": "Dokuz Eylül Üniversitesi",
+      "academic_count": 15
+    },
+    {
+      "university": "Atatürk Üniversitesi",
+      "academic_count": 14
+    },
+    {
+      "university": "Erzincan Binali Yıldırım Üniversitesi",
+      "academic_count": 14
+    },
+    {
+      "university": "Süleyman Demirel Üniversitesi",
+      "academic_count": 14
+    },
+    {
+      "university": "Çanakkale Onsekiz Mart Üniversitesi",
+      "academic_count": 14
+    },
+    {
+      "university": "Ondokuz Mayıs Üniversitesi",
+      "academic_count": 13
+    },
+    {
+      "university": "Ankara Yıldırım Beyazıt Üniversitesi",
+      "academic_count": 12
+    },
+    {
+      "university": "Ankara Üniversitesi",
+      "academic_count": 12
+    },
+    {
+      "university": "Ege Üniversitesi",
+      "academic_count": 12
+    },
+    {
+      "university": "Koç Üniversitesi",
+      "academic_count": 12
+    },
+    {
+      "university": "Van Yüzüncü Yıl Üniversitesi",
+      "academic_count": 12
+    },
+    {
+      "university": "Manisa Celal Bayar Üniversitesi",
+      "academic_count": 11
+    },
+    {
+      "university": "İstanbul Üniversitesi",
+      "academic_count": 11
+    },
+    {
+      "university": "Yozgat Bozok Üniversitesi",
+      "academic_count": 10
+    },
+    {
+      "university": "Bilecik Şeyh Edebali Üniversitesi",
+      "academic_count": 9
+    },
+    {
+      "university": "Trakya Üniversitesi",
+      "academic_count": 9
+    },
+    {
+      "university": "TOBB Ekonomi ve Teknoloji Üniversitesi",
+      "academic_count": 8
+    },
+    {
+      "university": "Bursa Uludağ Üniversitesi",
+      "academic_count": 7
+    },
+    {
+      "university": "Kayseri Üniversitesi",
+      "academic_count": 7
+    },
+    {
+      "university": "Isparta Uygulamalı Bilimler Üniversitesi",
+      "academic_count": 1
+    }
+  ],
+  "errors": {}
+}
