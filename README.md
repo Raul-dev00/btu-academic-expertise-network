@@ -5,7 +5,7 @@
 ## Klasör Yapısı
 
 ```text
-PythonProje/
+btu-academic-expertise-network/
 ├── config/
 │   └── universities.json               # 39 Türk üniversitesinin URL, scraper tipi ve OpenAlex ID ayarları
 ├── scraper/
@@ -19,18 +19,18 @@ PythonProje/
 ├── data/
 │   ├── raw/                            # Ham veriler ve OpenAlex önbelleği
 │   └── processed/
-│       ├── academics.json              # Ekibin graf modüllerine verilecek temiz JSON (670 akademisyen)
-│       ├── academics.csv               # Ekibin graf modüllerine verilecek temiz CSV (UTF-8)
-│       └── scraping_report.json        # Raporda kullanılacak kapsam ve normalizasyon istatistikleri
-├── install_requirements.py             # Tüm ekip için tek tıkla çalıştırılabilir kütüphane kurulum scripti
+│       ├── academics.json              # Temizlenmiş ve normalleştirilmiş akademisyen veri seti (JSON, 670 kayıt)
+│       ├── academics.csv               # Temizlenmiş ve normalleştirilmiş akademisyen veri seti (UTF-8 CSV)
+│       └── scraping_report.json        # Kapsam, kaynak dağılımı ve normalizasyon istatistikleri
+├── install_requirements.py             # Bağımlılık kurulum ve kontrol scripti
 ├── requirements.txt                    # install_requirements.py tarafından otomatik senkronize edilir
 ├── run_scraper.py                      # Ana veri toplama ve normalizasyon uygulaması (CLI)
-└── rapor_notlari_web_scraping.txt      # Proje raporu ve ekip arkadaşları için adım adım teknik notlar
+└── rapor_notlari_web_scraping.txt      # Veri toplama süreci, mimari kararlar ve teknik notlar
 ```
 
-## Kurulum (Tüm Ekip İçin Ortak Script)
+## Kurulum
 
-Projede gereken tüm Python kütüphaneleri doğrudan çalıştırılabilir **`install_requirements.py`** scripti üzerinden kurulur:
+Proje bağımlılıkları **`install_requirements.py`** scripti üzerinden tek komutla kurulur:
 
 ```bash
 py install_requirements.py
