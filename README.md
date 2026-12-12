@@ -16,6 +16,17 @@ btu-academic-expertise-network/
 │   ├── openalex_enricher.py            # OpenAlex Authors API zenginleştirici (kurum bazlı toplu sorgu + önbellek)
 │   ├── normalizer.py                   # Türkçe/İngilizce alan normalizasyonu (200+ kural), tekilleştirme, gizlilik filtresi
 │   └── exporter.py                     # JSON, CSV ve özet rapor dışa aktarıcı
+├── graph/                              # Veri doğrulama, kendi Graph sınıfımız ve dört grafın kurulumu
+├── analysis/
+│   ├── algorithms.py                   # BFS, bağlantılı bileşenler, Jaccard, kosinüs
+│   ├── queries.py                      # Yönergedeki 10 sorgu
+│   ├── performance.py                  # İki benzerlik yönteminin süre karşılaştırması
+│   └── visualization.py                # Graf çizimleri
+├── app/
+│   ├── operations.py                   # İki arayüzün ortak işlem listesi
+│   ├── cli.py                          # Komut satırı menüsü
+│   └── gui.py                          # Tkinter masaüstü uygulaması
+├── test_analysis.py                    # Testler
 ├── data/
 │   ├── raw/                            # Ham veriler ve OpenAlex önbelleği
 │   └── processed/
@@ -25,7 +36,11 @@ btu-academic-expertise-network/
 ├── install_requirements.py             # Bağımlılık kurulum ve kontrol scripti
 ├── requirements.txt                    # install_requirements.py tarafından otomatik senkronize edilir
 ├── run_scraper.py                      # Ana veri toplama ve normalizasyon uygulaması (CLI)
-└── rapor_notlari_web_scraping.txt      # Veri toplama süreci, mimari kararlar ve teknik notlar
+├── run_cli.py                          # Komut satırı uygulaması
+├── run_gui.py                          # Masaüstü uygulaması
+├── rapor_notlari_web_scraping.txt      # Veri toplama süreci, mimari kararlar ve teknik notlar
+├── rapor_notlari_graf.txt              # Veri katmanı ve graf modelleme notları
+└── rapor_notlari_sorgu_arayuz.txt      # Sorgu, algoritma, performans ve arayüz notları
 ```
 
 ## Kurulum
@@ -40,6 +55,21 @@ Kurulu/eksik paketleri kurulum yapmadan kontrol etmek için:
 
 ```bash
 py install_requirements.py --check
+```
+
+## Uygulamayı Çalıştırma
+
+```bash
+py run_gui.py    # Masaüstü uygulaması
+py run_cli.py    # Komut satırı menüsü
+```
+
+İki arayüzde de aynı sorgular, çizimler ve performans karşılaştırması vardır. Aramada büyük/küçük harf ve Türkçe karakter fark etmez; `yapay zeka` ve `btü` gibi yazımlar da çalışır. Komut satırında çizimler `graf.png` dosyasına kaydedilir.
+
+Testler için:
+
+```bash
+py -m unittest
 ```
 
 ## Veri Toplama Pipeline'ını Çalıştırma

@@ -1,0 +1,95 @@
+================================================================================
+SORGU, ALGORİTMA, PERFORMANS, GÖRSELLEŞTİRME VE ARAYÜZ — RAPOR NOTLARI
+================================================================================
+Sayılar data/processed/academics.json ile elde edildi
+(670 akademisyen, 38 üniversite, 453 alan).
+
+
+1. DOSYALAR
+--------------------------------------------------------------------------------
+analysis/algorithms.py     BFS, bağlantılı bileşenler, Jaccard, kosinüs
+analysis/queries.py        AcademicQueryService sınıfı: 10 sorgu ve isim arama
+analysis/performance.py    İki benzerlik yönteminin süre ölçümü
+analysis/visualization.py  NetworkX ve Matplotlib çizimleri
+app/operations.py          İki arayüzün kullandığı ortak işlem listesi
+app/cli.py                 Komut satırı menüsü
+app/gui.py                 Tkinter masaüstü uygulaması (bonus)
+
+Algoritmalar kendi Graph sınıfımız üzerinde çalışır. NetworkX yalnızca çizimde ve
+testlerde sonuçları karşılaştırmak için kullanıldı.
+
+
+2. ALGORİTMALAR
+--------------------------------------------------------------------------------
+BFS         : Kuyrukla düğümler yakından uzağa gezilir, hedefe ilk varılan yol en
+              kısadır. "previous" sözlüğü yolu geri kurmayı sağlar. O(V + E)
+Bileşenler  : Gezilmemiş her düğümden yeni bir BFS başlatılır. O(V + E)
+Jaccard     : Ortak alan sayısı / toplam tekrarsız alan sayısı.
+Kosinüs     : Üniversite profilleri {alan: kişi sayısı} şeklinde olduğu için
+              kullanıldı. Jaccard kişi sayılarını dikkate almazdı.
+
+
+3. SORGULAR VE ÖRNEK SONUÇLAR
+--------------------------------------------------------------------------------
+1)  Cybersecurity alanında 93, BTÜ'de 20 akademisyen var.
+2)  Alper Bilge → Artificial Intelligence → Dilara Görmez Açık
+3)  Alanlar: Artificial Intelligence (436), Software Engineering (214),
+    Information Systems (173)
+    Akademisyenler: Yakup Çelikbilek (63), Şeref Sağıroğlu (33), Onur Gök (29)
+4)  11 bileşen var; en büyüğü 659 kişi, biri 2 kişilik, 9'u tek kişilik.
+5)  Alper Bilge'ye en benzer: Metehan Bulut (0.67), Serhat Özekes (0.57)
+6)  BTÜ: Deep Learning (10), Machine Learning (10), Artificial Intelligence (9),
+    Image Processing (8), Bioinformatics (4)
+7)  Erciyes - Kocaeli (0.94), Erciyes - Gazi (0.93), Kocaeli - Marmara (0.93)
+8)  Hüseyin Gökhan Akçay (Akdeniz) - Mine Elif Karslıgil (Yıldız Teknik):
+    7 ortak alan, Jaccard 1.00
+9)  363 alan en fazla iki, bunların 313'ü yalnızca bir üniversitede çalışılıyor.
+10) İlgi alanları Türkçe veya İngilizce girilir, üniversiteye göre filtrelenebilir.
+
+Kendi verdiğimiz kararlar:
+- İşbirliğinde en az 3 ortak alan istenir. Yoksa tek alanı "Artificial
+  Intelligence" olan herkes birbiriyle 1.00 benzer çıkıyor.
+- İşbirliğinde aynı isimli çiftler atlanır. Emre Uğur hem Boğaziçi hem ODTÜ
+  listesinde var, büyük ihtimalle aynı kişi.
+- Üniversite benzerliğinde 5'ten az akademisyeni olan üniversiteler atlanır.
+- Danışman önerisinde Arş. Gör. ve Öğr. Gör. varsayılan olarak listelenmez.
+
+
+4. PERFORMANS (4.4)
+--------------------------------------------------------------------------------
+Süreler time.perf_counter ile ölçüldü, 3 ölçümün en kısası alındı.
+
+Veri                     Kişi  Tüm çift  Ortak alanlı  (a) ms  (b) ms  Hızlanma
+Gerçek veri               100      4950          3275    0.93    0.89     1.05x
+Gerçek veri               200     19900         12486    3.75    3.32     1.13x
+Gerçek veri               400     79800         46313   15.03   13.36     1.12x
+Gerçek veri               670    224115        130500   42.49   39.84     1.07x
+En yaygın 15 alan hariç   100      4950           207    0.33    0.06     5.08x
+En yaygın 15 alan hariç   200     19900          1021    1.45    0.26     5.56x
+En yaygın 15 alan hariç   400     79800          4113    5.99    1.06     5.67x
+En yaygın 15 alan hariç   670    224115         11094   17.70    2.90     6.10x
+
+(a) tüm çiftleri karşılaştırma, (b) inverted index
+
+Gerçek veride inverted index çok az kazandırıyor. 670 kişinin 436'sı "Artificial
+Intelligence" alanında olduğu için çiftlerin %58'inin zaten ortak alanı var, yani
+atlanacak çift az. En yaygın 15 alan çıkarılınca bu oran %5'e düşüyor ve yöntem 5-6
+kat hızlanıyor. Kazanç, veri boyutundan çok verinin seyrek olmasına bağlı.
+
+
+5. GÖRSELLEŞTİRME VE ARAYÜZ (4.5 ve 4.6)
+--------------------------------------------------------------------------------
+- Genel görünüm: düğüm boyutu dereceye göredir. 130500 kenar tek resimde okunmadığı
+  için zayıf kenarlar çizilmez, çizilen düğüm ve kenar sayısı başlıkta yazar.
+- Yakın çevre: seçilen akademisyen, alan veya üniversitenin alt grafı.
+- Hatalı girişte program çökmez, sebebini yazar. Birden fazla eşleşme varsa listeler.
+
+
+6. KARŞILAŞILAN SORUNLAR
+--------------------------------------------------------------------------------
+- Türkçe I harfi: graph paketindeki find_nodes_by_label I harfini ı yaptığı için
+  "information systems" araması sonuç vermiyor. Sorgularda I, İ, ı, i harflerini
+  tek harf sayan search_key fonksiyonu kullanıldı.
+- Bölünmemiş alanlar: "Computer vision & Machine learning: biometrics" gibi metinler
+  tek alan sayılıyor. Bu yüzden Berrin Yanıkoğlu, Esra Erdem ve Özgür S. Öğüz tek
+  kişilik bileşen görünüyor. Veri düzeltilirse yukarıdaki sayılar değişir.

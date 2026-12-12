@@ -34,3 +34,6 @@ temp/
 
 # Jupyter Notebook geçici kayıtları
 .ipynb_checkpoints/
+
+# Komut satırından kaydedilen graf çizimi
+graf.png

@@ -10,3 +10,4 @@ pandas>=2.0.0
 # --- Graf, Algoritma ve Görselleştirme ---
 networkx>=3.2
 matplotlib>=3.8
+scipy>=1.11

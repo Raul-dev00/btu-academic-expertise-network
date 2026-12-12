@@ -32,6 +32,7 @@ PACKAGES: dict[str, list[str]] = {
     "Graf, Algoritma ve Görselleştirme": [
         "networkx>=3.2",
         "matplotlib>=3.8",
+        "scipy>=1.11",  # NetworkX'in büyük ağlardaki yerleşim hesabı için gerekli
     ],
     "Arayüz ve Bonus Özellikler": [
         # Arayüz / etkileşimli graf ekibi gerekli kütüphaneleri aşağıya ekleyebilir:
