@@ -613,5 +613,492 @@
     "Health Information Management",
     "Health Informatics",
     "Analytical Chemistry"
+  ],
+  "I4405392|arda yurdakul": [
+    "Hardware and Architecture",
+    "Electrical and Electronic Engineering",
+    "Signal Processing"
+  ],
+  "I41641357|birol ciloglugil": [
+    "Artificial Intelligence",
+    "Education",
+    "Computer Science Applications",
+    "Information Systems"
+  ],
+  "I134235054|esra erdem": [
+    "Artificial Intelligence",
+    "Control and Systems Engineering"
+  ],
+  "I44925452|ismail akturk": [
+    "Hardware and Architecture",
+    "Computer Networks and Communications"
+  ],
+  "I44925452|shervin rahimzadeh arashloo": [
+    "Computer Vision and Pattern Recognition",
+    "Signal Processing",
+    "Artificial Intelligence",
+    "Environmental Engineering"
+  ],
+  "I44925452|ismail ari": [
+    "Information Systems",
+    "Computer Networks and Communications",
+    "Hardware and Architecture"
+  ],
+  "I44925452|ali cengiz begen": [
+    "Computer Networks and Communications",
+    "Computer Vision and Pattern Recognition",
+    "Media Technology",
+    "Signal Processing"
+  ],
+  "I44925452|tanju erdem": [
+    "Signal Processing",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I44925452|ilker hamzaoglu": [
+    "Signal Processing",
+    "Computer Vision and Pattern Recognition",
+    "Hardware and Architecture",
+    "Electrical and Electronic Engineering"
+  ],
+  "I44925452|furkan kirac": [
+    "Computer Vision and Pattern Recognition",
+    "Human-Computer Interaction"
+  ],
+  "I44925452|hasan sozer": [
+    "Software",
+    "Information Systems"
+  ],
+  "I44925452|hasan f  ates": [
+    "Signal Processing",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I44925452|reyhan aydogan": [
+    "Artificial Intelligence",
+    "Organizational Behavior and Human Resource Management",
+    "Economics and Econometrics",
+    "Information Systems"
+  ],
+  "I44925452|reha civanlar": [
+    "Signal Processing",
+    "Computer Vision and Pattern Recognition",
+    "Computer Networks and Communications",
+    "Media Technology"
+  ],
+  "I44925452|cigdem eroglu erdem": [
+    "Computer Vision and Pattern Recognition",
+    "Artificial Intelligence",
+    "Signal Processing"
+  ],
+  "I44925452|erhan oztop": [
+    "Control and Systems Engineering",
+    "Artificial Intelligence",
+    "Cognitive Neuroscience",
+    "Social Psychology"
+  ],
+  "I44925452|h  fatih ugurdag": [
+    "Hardware and Architecture",
+    "Electrical and Electronic Engineering",
+    "Computer Networks and Communications"
+  ],
+  "I44925452|olcay taner yildiz": [
+    "Artificial Intelligence",
+    "Information Systems",
+    "Language and Linguistics"
+  ],
+  "I44925452|nitel muhtaroglu": [
+    "Information Systems",
+    "Computer Networks and Communications",
+    "Hardware and Architecture",
+    "Computational Mechanics"
+  ],
+  "I201799495|fatos tunay yarman vural": [
+    "Cognitive Neuroscience",
+    "Computer Vision and Pattern Recognition",
+    "Radiology, Nuclear Medicine and Imaging"
+  ],
+  "I95634034|uraz yavanoglu": [
+    "Artificial Intelligence",
+    "Computer Networks and Communications",
+    "Information Systems"
+  ],
+  "I149218525|refik samet": [
+    "Artificial Intelligence",
+    "Biophysics",
+    "Computer Networks and Communications",
+    "Geophysics"
+  ],
+  "I74897591|busra buyuktanir": [
+    "Artificial Intelligence",
+    "Information Systems",
+    "Sociology and Political Science"
+  ],
+  "I74897591|buket dogan": [
+    "Artificial Intelligence",
+    "Information Systems"
+  ],
+  "I74897591|sahin uyaver": [
+    "Molecular Biology",
+    "Biomaterials",
+    "Physical and Theoretical Chemistry",
+    "Computer Vision and Pattern Recognition",
+    "Condensed Matter Physics"
+  ],
+  "I51209816|efnan sora gunal": [
+    "Electrical and Electronic Engineering",
+    "Artificial Intelligence",
+    "Transportation"
+  ],
+  "I51209816|ozlem ornek": [
+    "Artificial Intelligence",
+    "Control and Systems Engineering",
+    "Computer Networks and Communications"
+  ],
+  "I227306068|meryem soysaldi sahin": [
+    "Management Science and Operations Research",
+    "Visual Arts and Performing Arts",
+    "Education",
+    "Information Systems"
+  ],
+  "I175124709|bayram cetisli": [
+    "Industrial and Manufacturing Engineering",
+    "Computer Vision and Pattern Recognition",
+    "Artificial Intelligence",
+    "Plant Science"
+  ],
+  "I175124709|akif kutlu": [
+    "Control and Systems Engineering",
+    "Education",
+    "Electrical and Electronic Engineering",
+    "Hardware and Architecture",
+    "Automotive Engineering"
+  ],
+  "I175124709|habil kalkan": [
+    "Analytical Chemistry",
+    "Computer Vision and Pattern Recognition",
+    "Control and Systems Engineering",
+    "Industrial and Manufacturing Engineering",
+    "Plant Science"
+  ],
+  "I12387023|altan mesut": [
+    "Theoretical Computer Science",
+    "Computer Vision and Pattern Recognition",
+    "Signal Processing",
+    "Information Systems",
+    "Artificial Intelligence"
+  ],
+  "I12387023|aydin carus": [
+    "Theoretical Computer Science",
+    "Hardware and Architecture",
+    "Computer Vision and Pattern Recognition",
+    "Artificial Intelligence",
+    "Signal Processing"
+  ],
+  "I12387023|derya arda": [
+    "Computer Networks and Communications",
+    "Discrete Mathematics and Combinatorics",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I12387023|muharrem tolga sakalli": [
+    "Hardware and Architecture",
+    "Discrete Mathematics and Combinatorics",
+    "Information Systems",
+    "Artificial Intelligence",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I12387023|turgut dogan": [
+    "Artificial Intelligence",
+    "Information Systems",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I12387023|ozlem ucar": [
+    "Artificial Intelligence",
+    "Architecture",
+    "Health Informatics",
+    "Occupational Therapy"
+  ],
+  "I16748637|esat fazlullah celik": [
+    "Artificial Intelligence",
+    "Computer Networks and Communications",
+    "Education",
+    "Management Science and Operations Research"
+  ],
+  "I16748637|ovunc ozturk": [
+    "Artificial Intelligence",
+    "Health Informatics",
+    "Information Systems",
+    "Civil and Structural Engineering"
+  ],
+  "I94294566|murat akin": [
+    "Control and Systems Engineering",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I94294566|timoteos onur ozcelik": [
+    "Computer Vision and Pattern Recognition",
+    "Artificial Intelligence",
+    "Computer Networks and Communications",
+    "Sociology and Political Science"
+  ],
+  "I4210150808|abdullah cavusoglu": [
+    "Control and Systems Engineering",
+    "Computer Graphics and Computer-Aided Design",
+    "Statistical and Nonlinear Physics",
+    "Library and Information Sciences",
+    "Mechanical Engineering"
+  ],
+  "I4210150808|cagdas evren gerede": [
+    "Information Systems",
+    "Software",
+    "Management Information Systems"
+  ],
+  "I176037994|demet alici karaca": [
+    "Artificial Intelligence",
+    "Radiology, Nuclear Medicine and Imaging",
+    "Computer Vision and Pattern Recognition",
+    "Gastroenterology"
+  ],
+  "I2799303410|ayca dolar": [
+    "Computer Vision and Pattern Recognition",
+    "Oral Surgery",
+    "Ophthalmology"
+  ],
+  "I2799303410|esra yuce": [
+    "Computer Vision and Pattern Recognition",
+    "Oral Surgery",
+    "Orthodontics",
+    "Orthopedics and Sports Medicine"
+  ],
+  "I1351752|yucel yemez": [
+    "Computer Graphics and Computer-Aided Design",
+    "Computer Vision and Pattern Recognition",
+    "Cognitive Neuroscience"
+  ],
+  "I193615760|goksu tuysuzoglu": [
+    "Information Systems",
+    "Artificial Intelligence",
+    "Environmental Engineering"
+  ],
+  "I193615760|elife ozturk kiyak": [
+    "Information Systems",
+    "Artificial Intelligence",
+    "Software"
+  ],
+  "I1351752|attila gursoy": [
+    "Molecular Biology",
+    "Drug Discovery",
+    "Structural Biology"
+  ],
+  "I168864056|ozgur s  oguz": [
+    "Control and Systems Engineering",
+    "Artificial Intelligence",
+    "Social Psychology"
+  ],
+  "I193615760|ozlem ozturk": [
+    "Artificial Intelligence",
+    "Signal Processing",
+    "Experimental and Cognitive Psychology",
+    "Computer Networks and Communications"
+  ],
+  "I4405392|inci baytas": [
+    "Health Information Management",
+    "Artificial Intelligence",
+    "Psychiatry and Mental health",
+    "Computer Vision and Pattern Recognition"
+  ],
+  "I4405392|berk gokberk": [
+    "Computer Vision and Pattern Recognition",
+    "Signal Processing",
+    "Cognitive Neuroscience",
+    "Computer Graphics and Computer-Aided Design"
+  ],
+  "I4405392|muhammed golec": [
+    "Information Systems",
+    "Computer Networks and Communications",
+    "Hardware and Architecture"
+  ],
+  "I4405392|atay ozgovde": [
+    "Computer Networks and Communications",
+    "Hardware and Architecture"
+  ],
+  "I4405392|mehmet turan": [
+    "Computer Vision and Pattern Recognition",
+    "Biomedical Engineering",
+    "Artificial Intelligence",
+    "Health Informatics"
+  ],
+  "I4405392|dogan ulus": [
+    "Computational Theory and Mathematics",
+    "Artificial Intelligence",
+    "Software"
+  ],
+  "I4405392|suzan uskudarli": [
+    "Artificial Intelligence",
+    "Software"
+  ],
+  "I4405392|oguz tosun": [
+    "Hardware and Architecture",
+    "Computer Networks and Communications",
+    "Electrical and Electronic Engineering",
+    "Computer Vision and Pattern Recognition",
+    "Computer Graphics and Computer-Aided Design"
+  ],
+  "I4405392|didem gundogdu": [
+    "Transportation",
+    "Communication",
+    "Clinical Psychology",
+    "Sociology and Political Science"
+  ],
+  "I4405392|onur gungor": [
+    "Artificial Intelligence",
+    "Computer Vision and Pattern Recognition",
+    "Language and Linguistics"
+  ],
+  "I4405392|cagatay sonmez": [
+    "Computer Networks and Communications",
+    "Information Systems",
+    "Hardware and Architecture"
+  ],
+  "I4405392|can tunca": [
+    "Computer Networks and Communications",
+    "Computer Vision and Pattern Recognition",
+    "Biomedical Engineering",
+    "Physical Therapy, Sports Therapy and Rehabilitation"
+  ],
+  "I13236232|ahmet murat ozbayoglu": [
+    "Mechanical Engineering",
+    "Management Science and Operations Research",
+    "Finance",
+    "Fuel Technology",
+    "Industrial and Manufacturing Engineering"
+  ],
+  "I13236232|ayse mutlu derya": [
+    "Economics and Econometrics",
+    "Management Science and Operations Research",
+    "Computational Theory and Mathematics",
+    "Artificial Intelligence"
+  ],
+  "I13236232|betul atalay satoglu": [
+    "Human-Computer Interaction",
+    "Computer Vision and Pattern Recognition",
+    "Geology"
+  ],
+  "I13236232|shadi bikas": [
+    "Computer Networks and Communications",
+    "Computer Vision and Pattern Recognition",
+    "Artificial Intelligence"
+  ],
+  "I13236232|ugur sahin": [
+    "Finance",
+    "Physiology (medical)",
+    "Cognitive Neuroscience",
+    "Biomedical Engineering",
+    "Management Science and Operations Research"
+  ],
+  "I120217413|furkan eren uzyildirim": [
+    "Computer Vision and Pattern Recognition",
+    "Computer Graphics and Computer-Aided Design"
+  ],
+  "I120217413|burak galip aslan": [
+    "Computer Science Applications",
+    "Developmental and Educational Psychology",
+    "Artificial Intelligence",
+    "Education"
+  ],
+  "I120217413|serhat caner": [
+    "Computer Networks and Communications",
+    "Artificial Intelligence",
+    "Hardware and Architecture"
+  ],
+  "I120217413|bengisu sahin": [
+    "Artificial Intelligence",
+    "Cardiology and Cardiovascular Medicine",
+    "Accounting"
+  ],
+  "I120217413|ege yigit celik": [
+    "Artificial Intelligence",
+    "Library and Information Sciences",
+    "Information Systems"
+  ],
+  "I120217413|furkan zeki turkzeybek": [
+    "Information Systems",
+    "Computer Networks and Communications",
+    "Artificial Intelligence"
+  ],
+  "I120217413|guliz akkaya": [
+    "Computer Networks and Communications",
+    "Artificial Intelligence",
+    "Information Systems"
+  ],
+  "I120217413|sezin cagla serficeli": [
+    "Artificial Intelligence"
+  ],
+  "I120217413|nuri furkan pala": [
+    "Computer Networks and Communications",
+    "Hardware and Architecture",
+    "Information Systems"
+  ],
+  "I120217413|halis puskulcu": [
+    "Radiology, Nuclear Medicine and Imaging",
+    "Pathology and Forensic Medicine",
+    "Cancer Research",
+    "Information Systems"
+  ],
+  "I41641357|yasemin topaloglu": [
+    "Software",
+    "Artificial Intelligence",
+    "Information Systems"
+  ],
+  "I41641357|ozgun yilmaz": [
+    "Health Information Management",
+    "Computer Vision and Pattern Recognition",
+    "Artificial Intelligence",
+    "Software",
+    "Geriatrics and Gerontology"
+  ],
+  "I41641357|ahmet egesoy": [
+    "Software",
+    "Information Systems",
+    "Health Information Management"
+  ],
+  "I41641357|ismail irmakci": [
+    "Computer Vision and Pattern Recognition",
+    "Health Informatics",
+    "Biomedical Engineering",
+    "Artificial Intelligence",
+    "Radiology, Nuclear Medicine and Imaging"
+  ],
+  "I44925452|emre sefer": [
+    "Molecular Biology",
+    "Management Science and Operations Research",
+    "Statistical and Nonlinear Physics"
+  ],
+  "I201799495|burcin sapaz": [
+    "Artificial Intelligence",
+    "Management Science and Operations Research",
+    "Aerospace Engineering"
+  ],
+  "I201799495|omer ekmekci": [
+    "Artificial Intelligence",
+    "Cognitive Neuroscience"
+  ],
+  "I201799495|kadir ekmekci": [
+    "Statistical and Nonlinear Physics",
+    "Computer Networks and Communications",
+    "Plant Science",
+    "Computational Theory and Mathematics"
+  ],
+  "I201799495|guven fidan": [
+    "Information Systems",
+    "Artificial Intelligence"
+  ],
+  "I201799495|ibrahim tasyurt": [
+    "Health Information Management",
+    "Artificial Intelligence",
+    "Computer Vision and Pattern Recognition",
+    "Information Systems"
+  ],
+  "I201799495|alper tolga kocatas": [
+    "Software",
+    "Hardware and Architecture",
+    "Information Systems"
   ]
 }

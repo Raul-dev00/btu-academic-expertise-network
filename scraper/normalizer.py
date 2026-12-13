@@ -92,6 +92,9 @@ STOP_AREAS: set[str] = {
     "technical sciences",
     "clinical medicine (med)",
     "agriculture & environment sciences (age)",
+    "agriculture and environment sciences (age)",
+    "arts & humanities (ahci)",
+    "arts and humanities (ahci)",
     "other",
     "diğer",
     "tasarımı",
@@ -455,7 +458,20 @@ AREA_SYNONYMS: dict[str, str] = {
     "statistics": "Statistics and Probability",
     "mathematics, applied": "Applied Mathematics",
     "mathematics applied": "Applied Mathematics",
+    "mathematics, interdisciplinary applications": "Applied Mathematics",
+    "mathematics interdisciplinary applications": "Applied Mathematics",
     "computational mathematics": "Applied Mathematics",
+    "engineering, industrial": "Industrial Engineering",
+    "engineering industrial": "Industrial Engineering",
+    "education, scientific disciplines": "Science Education",
+    "education scientific disciplines": "Science Education",
+    "zaman serisi": "Time Series Analysis",
+    "zaman serileri": "Time Series Analysis",
+    "time series": "Time Series Analysis",
+    "time series analysis": "Time Series Analysis",
+    "otomasyon": "Control Systems",
+    "biyomedikal teknolojileri": "Biomedical Informatics",
+    "adli bilimler-kriminalistik": "Forensic Science",
     "physics, mathematical": "Mathematical Physics",
     "oyun-tabanlı öğrenme": "Game-Based Learning",
     "oyun tabanlı öğrenme": "Game-Based Learning",
@@ -572,6 +588,21 @@ def normalize_area_token(raw_area: str) -> list[str]:
         if en_low in STOP_AREAS or tr_low in STOP_AREAS:
             continue
 
+        # Genel '&' -> 'and' standartlaştırması (örn. 'Astronomy & Astrophysics' -> 'Astronomy and Astrophysics')
+        was_all_upper = clean.isupper()
+        if "&" in clean:
+            clean = re.sub(r"\s*&\s*", " and ", clean)
+            en_low = clean.lower()
+            tr_low = turkish_lower(clean)
+            if en_low in AREA_SYNONYMS:
+                normalized_items.append(AREA_SYNONYMS[en_low])
+                continue
+            if tr_low in AREA_SYNONYMS:
+                normalized_items.append(AREA_SYNONYMS[tr_low])
+                continue
+            if en_low in STOP_AREAS or tr_low in STOP_AREAS:
+                continue
+
         # "Computer Science, Artificial Intelligence" gibi WoS kalıplarından son kısmı al
         if en_low.startswith("computer science,"):
             sub = clean.split(",", 1)[1].strip()
@@ -585,9 +616,14 @@ def normalize_area_token(raw_area: str) -> list[str]:
                 normalized_items.append(sub.title())
             continue
 
-        # Genel temiz başlık biçimi
-        if clean.islower() or clean.isupper():
-            clean = clean.title()
+        # Genel temiz başlık biçimi ('and'/'of' gibi bağlaçlar küçük kalır)
+        if clean.islower() or clean.isupper() or was_all_upper:
+            words = clean.title().split()
+            minor = {"And", "Of", "In", "For", "On", "To", "With", "The"}
+            clean = " ".join(
+                w.lower() if (i > 0 and w in minor) else w
+                for i, w in enumerate(words)
+            )
         normalized_items.append(clean)
 
     return normalized_items

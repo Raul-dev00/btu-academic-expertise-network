@@ -14,10 +14,11 @@ bölümünü yazarken doğrudan referans alınması amacıyla hazırlanmıştır
   bölümleriyle sınırlandırılmıştır.
 - Yapılandırma dosyasında (config/universities.json) toplam 39 Türk üniversitesi
   tanımlanmış; çalışma alanlarıyla birlikte temizlenen nihai veri setinde
-  38 üniversite kapsanmıştır (yönergedeki minimum 30 üniversite şartı aşılmıştır).
-- Toplam 943 ham akademisyen kaydı toplanmış, çalışma alanı boş olan 273 kayıt
-  elenerek 670 temiz akademisyen kaydı ve 453 benzersiz çalışma alanı elde
-  edilmiştir (akademisyen başına ortalama 5.30 çalışma alanı).
+  39/39 üniversitenin tamamı kapsanmıştır (yönergedeki minimum 30 üniversite
+  şartı rahatlıkla aşılmıştır).
+- Toplam 943 ham akademisyen kaydı toplanmış, çalışma alanı boş olan 190 kayıt
+  elenerek 753 temiz akademisyen kaydı ve 463 benzersiz çalışma alanı elde
+  edilmiştir (akademisyen başına ortalama 5.09 çalışma alanı).
 - Çıktılar hem JSON (data/processed/academics.json) hem de UTF-8 CSV
   (data/processed/academics.csv) formatlarında üretilmiştir.
 
@@ -245,36 +246,41 @@ parçalanmaması için kapsamlı bir normalizasyon hattı kuruldu:
 --------------------------------------------------------------------------------
 9. NİHAİ VERİ SETİ İSTATİSTİKLERİ (data/processed/scraping_report.json)
 --------------------------------------------------------------------------------
-- Kapsanan Üniversite Sayısı     : 38 / 39
+- Kapsanan Üniversite Sayısı     : 39 / 39
 - Ham Akademisyen Kaydı          : 943
-- Temiz Akademisyen Sayısı       : 670
-- Benzersiz Çalışma Alanı        : 453
-- Akademisyen Başına Ort. Alan   : 5.30
+- Temiz Akademisyen Sayısı       : 753
+- Benzersiz Çalışma Alanı        : 463
+- Akademisyen Başına Ort. Alan   : 5.09
+- OpenAlex Zenginleştirme        : 205 / 355
 
 Kaynak Dağılımı:
 - avesis                           : 483
-- web_scraping_bs4+openalex        :  69
-- web_scraping_bs4                 :  54
-- web_scraping_playwright+openalex :  36
-- web_scraping_playwright          :  18
-- avesis+openalex                  :  10
+- web_scraping_bs4+openalex        : 108
+- web_scraping_playwright+openalex :  54
+- web_scraping_bs4                 :  48
+- avesis+openalex                  :  43
+- web_scraping_playwright          :  17
 
 En Sık Görülen İlk 15 Çalışma Alanı:
- 1. Artificial Intelligence      (436)
- 2. Software Engineering         (214)
- 3. Information Systems          (173)
- 4. Computer Vision              (144)
- 5. Computer Graphics            (124)
- 6. Computer Networks            (121)
+ 1. Artificial Intelligence      (484)
+ 2. Software Engineering         (223)
+ 3. Information Systems          (202)
+ 4. Computer Vision              (178)
+ 5. Computer Networks            (145)
+ 6. Computer Graphics            (129)
  7. Image Processing             (106)
  8. Pattern Recognition          (101)
  9. Neural Networks              ( 99)
-10. Machine Learning             ( 95)
-11. Algorithms                   ( 94)
-12. Computational Theory         ( 94)
-13. Cybersecurity                ( 93)
-14. Computer Architecture        ( 80)
-15. Natural Language Processing  ( 73)
+10. Computational Theory         ( 99)
+11. Computer Architecture        ( 96)
+12. Machine Learning             ( 95)
+13. Algorithms                   ( 94)
+14. Cybersecurity                ( 93)
+15. Natural Language Processing  ( 75)
+
+Not: Genel "&" -> "and" dönüşümü, virgüllü WoS ikizlerinin tekilleştirilmesi ve
+tamamı büyük harfli etiketlerin başlık biçimine çevrilmesi sonucunda veri
+setinde 0 adet noktalama/büyük-küçük harf çakışması kaldığı doğrulanmıştır.
 
 
 --------------------------------------------------------------------------------

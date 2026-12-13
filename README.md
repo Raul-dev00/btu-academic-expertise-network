@@ -1,6 +1,6 @@
 # Akademik Uzmanlık Ağı — Web Scraping & OpenAlex Veri Toplama Modülü
 
-2026–2027 BTÜ Bilgisayar Mühendisliği Python Programlama Dönem Projesi için Türkiye'deki **39 üniversitenin** (nihai temiz veri setinde **38 üniversite**, **670 akademisyen**) Bilgisayar Mühendisliği (CS/CENG) bölümlerindeki akademisyenlerin kamuya açık bilgilerini (ad, unvan, üniversite, birim, çalışma alanları) toplayan, OpenAlex ile zenginleştiren ve normalleştirerek JSON/CSV formatında dışa aktaran modüler Python uygulamasıdır.
+2026–2027 BTÜ Bilgisayar Mühendisliği Python Programlama Dönem Projesi için Türkiye'deki **39 üniversitenin** (nihai temiz veri setinde **39 üniversite**, **753 akademisyen**) Bilgisayar Mühendisliği (CS/CENG) bölümlerindeki akademisyenlerin kamuya açık bilgilerini (ad, unvan, üniversite, birim, çalışma alanları) toplayan, OpenAlex ile zenginleştiren ve normalleştirerek JSON/CSV formatında dışa aktaran modüler Python uygulamasıdır.
 
 ## Klasör Yapısı
 
@@ -30,7 +30,7 @@ btu-academic-expertise-network/
 ├── data/
 │   ├── raw/                            # Ham veriler ve OpenAlex önbelleği
 │   └── processed/
-│       ├── academics.json              # Temizlenmiş ve normalleştirilmiş akademisyen veri seti (JSON, 670 kayıt)
+│       ├── academics.json              # Temizlenmiş ve normalleştirilmiş akademisyen veri seti (JSON, 753 kayıt)
 │       ├── academics.csv               # Temizlenmiş ve normalleştirilmiş akademisyen veri seti (UTF-8 CSV)
 │       └── scraping_report.json        # Kapsam, kaynak dağılımı ve normalizasyon istatistikleri
 ├── install_requirements.py             # Bağımlılık kurulum ve kontrol scripti
